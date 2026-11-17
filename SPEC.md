@@ -4,9 +4,9 @@
 Build a personal Android app for the connected OnePlus CPH2747 running Android 17 (API 37). While enabled, an ongoing notification shows which apps currently use location, camera, and microphone. Each of the three sections opens the corresponding live list. Multiple simultaneous apps must be supported. A foreground screen also shows monitoring status and a stop control.
 
 ## Proposed access method
-Use a foreground service and diagnostic access granted through USB debugging. On the actual phone, android.permission.DUMP and android.permission.GET_APP_OPS_STATS are development-grantable; android.permission.WATCH_APPOPS is signature/privileged and cannot be assumed grantable. Prefer bounded polling of app-operation diagnostics for the first prototype. Shizuku is not required by this proposed design.
+Use a foreground service and diagnostic access granted through USB debugging. The verified implementation uses android.permission.DUMP and android.permission.PACKAGE_USAGE_STATS with GET_USAGE_STATS allowed. android.permission.WATCH_APPOPS is signature/privileged and cannot be assumed grantable. Use bounded polling of app-operation diagnostics. Shizuku is not required.
 
-This is a feasibility finding, not a verified app implementation. Verify that the granted permission allows an installed app to read the needed diagnostics before building out the complete interface. If access is denied, report that result and revisit the access method.
+Installed-app access was verified before building out the complete interface. If access is denied later, show unavailable rather than idle.
 
 ## Behavior and success criteria
 - Start monitoring explicitly from the app and show an ongoing foreground-service notification.
@@ -35,8 +35,9 @@ Native Android application, Java, Android platform views and notification APIs. 
 - Test: .\gradlew.bat :app:testDebugUnitTest
 - Checks: .\gradlew.bat :app:lintDebug
 - Install: adb install -r app\build\outputs\apk\debug\app-debug.apk
-- Setup: adb shell pm grant <application-id> android.permission.DUMP
-- Grant GET_APP_OPS_STATS only if the implementation needs it.
+- Setup: adb shell pm grant dev.sensor.monitor android.permission.DUMP
+- Setup: adb shell pm grant dev.sensor.monitor android.permission.PACKAGE_USAGE_STATS
+- Setup: adb shell cmd appops set dev.sensor.monitor GET_USAGE_STATS allow
 
 ## Code conventions
 Small named methods and explicit immutable state. For example, `SensorState.unavailable(reason)` must remain distinct from `SensorState.idle(updatedAt)`. Close subprocess streams, enforce timeouts and bounded output, and cancel work when monitoring stops.
@@ -47,4 +48,4 @@ Write failing parser/state tests before implementation for active versus histori
 ## Boundaries and open items
 Always preserve device settings and existing apps, request only needed access, and report unavailable data honestly. Never root, unlock, change other apps' sensor permissions, upload device diagnostics, or infer use from the foreground app. No application or device settings have been changed during feasibility checks.
 
-Await user review of this proposed scope and USB-granted diagnostic approach before implementation. Installed-app access and OEM background behavior remain unverified.
+The user approved implementation on 2026-11-17. Installed-app access and background sensor detection were subsequently verified on the connected phone. The actual access required is DUMP plus PACKAGE_USAGE_STATS (and GET_USAGE_STATS app-op allow); GET_APP_OPS_STATS was tested, found unnecessary, revoked and removed. See docs/DEVICE-VALIDATION.md for evidence and remaining limits.

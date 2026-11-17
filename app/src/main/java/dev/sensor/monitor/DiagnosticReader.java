@@ -11,6 +11,7 @@ import java.util.concurrent.TimeUnit;
 
 /** Reads only operation metadata. Never stores or logs raw device diagnostics. */
 final class DiagnosticReader implements AutoCloseable {
+    private static final java.util.regex.Pattern OPERATION = java.util.regex.Pattern.compile("[A-Z][A-Z_0-9]+ \\(.*");
     private final ScheduledExecutorService watchdog = Executors.newSingleThreadScheduledExecutor();
     private volatile Process process;
     private volatile boolean closed;
@@ -35,7 +36,7 @@ final class DiagnosticReader implements AutoCloseable {
                 String trimmed = line.stripLeading();
                 if (line.contains("AppOps Uid Op State") || trimmed.startsWith("Uid ")
                         || trimmed.startsWith("Package ") || trimmed.startsWith("Running start at:")
-                        || trimmed.matches("[A-Z][A-Z_0-9]+ \\(.*")
+                        || OPERATION.matcher(trimmed).matches()
                         || line.contains("Permission Denial") || line.contains("SecurityException")) {
                     relevant.append(line).append('\n');
                 }

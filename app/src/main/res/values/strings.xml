@@ -1,0 +1,45 @@
+<resources>
+    <string name="app_name">Monitor</string>
+    <string name="eyebrow">SENSOR ACTIVITY</string>
+    <string name="headline">Your sensors,\nin view.</string>
+    <string name="intro">See which apps are using location, camera and microphone.</string>
+    <string name="location">GPS / location</string>
+    <string name="camera">Camera</string>
+    <string name="microphone">Microphone</string>
+    <string name="gps_short">GPS</string>
+    <string name="mic_short">Mic</string>
+    <string name="monitoring">Monitoring in background</string>
+    <string name="stopped">Monitoring paused</string>
+    <string name="start">Start monitoring</string>
+    <string name="stop">Stop monitoring</string>
+    <string name="idle">No active apps detected</string>
+    <string name="unavailable">Activity unavailable</string>
+    <string name="waiting">Waiting for first update</string>
+    <string name="paused">Start monitoring to see activity</string>
+    <plurals name="active_count"><item quantity="one">%1$d active app</item><item quantity="other">%1$d active apps</item></plurals>
+    <string name="recent">RECENTLY OBSERVED · PAST MINUTE</string>
+    <string name="last_seen">Last observed %1$s</string>
+    <string name="updated">Checked %1$s</string>
+    <string name="last_success">Last successful check %1$s</string>
+    <string name="profile_suffix"> (profile %1$d)</string>
+    <string name="local_note">Private by design</string>
+    <string name="local_detail">Everything stays on your phone. Monitor reads activity records; it never captures your location, camera or microphone.</string>
+    <string name="sampling_note">Checks about every 2–3 seconds while the phone is awake. Brief access can be missed, and updates may pause during deep sleep. Location includes network and fused location, not just satellite GPS.</string>
+    <string name="setup_title">One-time USB setup needed</string>
+    <string name="setup_detail">Connect to your computer with USB debugging enabled and grant Monitor diagnostic access. On OnePlus, the developer option “Disable permission monitoring” (sometimes “Disable system optimization”) may need to be enabled first.</string>
+    <string name="setup_command">adb shell pm grant dev.sensor.monitor android.permission.DUMP\nadb shell pm grant dev.sensor.monitor android.permission.PACKAGE_USAGE_STATS\nadb shell cmd appops set dev.sensor.monitor GET_USAGE_STATS allow</string>
+    <string name="notification_needed">Allow notifications to keep sensor activity visible.</string>
+    <string name="notification_settings">Notification settings</string>
+    <string name="setup">Setup and limitations</string>
+    <string name="close">Close</string>
+    <string name="all_sensors">All sensors</string>
+    <string name="category_hint">Tap a sensor in the notification to open its live list.</string>
+    <string name="channel_name">Live sensor monitor</string>
+    <string name="channel_description">Ongoing, silent updates about apps using sensors</string>
+    <string name="notification_title">Sensor activity</string>
+    <string name="notification_idle">None detected</string>
+    <string name="notification_unknown">Unavailable</string>
+    <string name="permission_missing">Diagnostic permission missing</string>
+    <string name="query_failed">Could not read activity records</string>
+    <string name="service_failed">Could not start monitoring. Check notification and app settings.</string>
+</resources>

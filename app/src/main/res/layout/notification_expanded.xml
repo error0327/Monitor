@@ -1,0 +1,19 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <LinearLayout android:id="@+id/location_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingVertical="6dp">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_location" android:tint="#4275A9" android:importantForAccessibility="no" />
+        <TextView android:layout_width="98dp" android:layout_height="wrap_content" android:paddingStart="10dp" android:paddingEnd="8dp" android:text="@string/location" android:textAppearance="@android:style/TextAppearance.Material.Notification.Title" android:textSize="13sp" />
+        <TextView android:id="@+id/location_apps" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:maxLines="2" android:ellipsize="end" android:textAppearance="@android:style/TextAppearance.Material.Notification" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/camera_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingVertical="6dp">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_camera" android:tint="#28785F" android:importantForAccessibility="no" />
+        <TextView android:layout_width="98dp" android:layout_height="wrap_content" android:paddingStart="10dp" android:paddingEnd="8dp" android:text="@string/camera" android:textAppearance="@android:style/TextAppearance.Material.Notification.Title" android:textSize="13sp" />
+        <TextView android:id="@+id/camera_apps" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:maxLines="2" android:ellipsize="end" android:textAppearance="@android:style/TextAppearance.Material.Notification" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/microphone_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingVertical="6dp">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_mic" android:tint="#996823" android:importantForAccessibility="no" />
+        <TextView android:layout_width="98dp" android:layout_height="wrap_content" android:paddingStart="10dp" android:paddingEnd="8dp" android:text="@string/microphone" android:textAppearance="@android:style/TextAppearance.Material.Notification.Title" android:textSize="13sp" />
+        <TextView android:id="@+id/microphone_apps" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:maxLines="2" android:ellipsize="end" android:textAppearance="@android:style/TextAppearance.Material.Notification" />
+    </LinearLayout>
+</LinearLayout>
+
+
