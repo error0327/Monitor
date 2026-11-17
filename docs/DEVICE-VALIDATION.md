@@ -45,6 +45,8 @@ No long-duration battery measurement, deep-sleep run, physical multi-app concurr
 
 ## Repeating device checks
 
+Version 0.2 follow-up: added a dedicated 48dp collapsed layout with three single-line rows labeled GPS:, Camera:, and Mic:. Build and lint pass; installed on the same phone and visually confirmed all three rows visible while collapsed. Monitoring continued successfully. No sensor logic changed.
+
 Build the main APK, its instrumentation APK and `:sensor-fixture:assembleDebug`; install all three. Grant the main diagnostic setup described in README and notification permission. Grant CAMERA, RECORD_AUDIO, ACCESS_COARSE_LOCATION and ACCESS_FINE_LOCATION to dev.sensor.monitor.fixture. Then run:
 
 ```powershell

@@ -1,0 +1,20 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:orientation="vertical">
+    <TextView android:id="@+id/location_compact"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:gravity="center_vertical" android:includeFontPadding="false"
+        android:maxLines="1" android:ellipsize="end" android:textSize="12sp"
+        android:textAppearance="@android:style/TextAppearance.Material.Notification" />
+    <TextView android:id="@+id/camera_compact"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:gravity="center_vertical" android:includeFontPadding="false"
+        android:maxLines="1" android:ellipsize="end" android:textSize="12sp"
+        android:textAppearance="@android:style/TextAppearance.Material.Notification" />
+    <TextView android:id="@+id/microphone_compact"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:gravity="center_vertical" android:includeFontPadding="false"
+        android:maxLines="1" android:ellipsize="end" android:textSize="12sp"
+        android:textAppearance="@android:style/TextAppearance.Material.Notification" />
+</LinearLayout>

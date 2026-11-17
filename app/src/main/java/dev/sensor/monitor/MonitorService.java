@@ -84,8 +84,11 @@ public class MonitorService extends Service {
 
     private Notification notification() {
         RemoteViews expanded = new RemoteViews(getPackageName(), R.layout.notification_expanded);
+        RemoteViews collapsed = new RemoteViews(getPackageName(), R.layout.notification_collapsed);
         int[] rows = {R.id.location_row, R.id.camera_row, R.id.microphone_row};
         int[] apps = {R.id.location_apps, R.id.camera_apps, R.id.microphone_apps};
+        int[] compact = {R.id.location_compact, R.id.camera_compact, R.id.microphone_compact};
+        int[] compactLabels = {R.string.gps_short, R.string.camera, R.string.mic_short};
         StringBuilder summary = new StringBuilder();
         long updated = 0;
         for (Sensor sensor : Sensor.values()) {
@@ -98,6 +101,7 @@ public class MonitorService extends Service {
                         : reading.active().stream().map(client -> AppNames.label(this, client)).collect(Collectors.joining(", "));
             }
             expanded.setTextViewText(apps[sensor.ordinal()], text);
+            collapsed.setTextViewText(compact[sensor.ordinal()], getString(compactLabels[sensor.ordinal()]) + ": " + text);
             expanded.setOnClickPendingIntent(rows[sensor.ordinal()], open(sensor));
             if (summary.length() > 0) summary.append(" · ");
             summary.append(getString(sensor.title)).append(": ").append(text);
@@ -105,7 +109,8 @@ public class MonitorService extends Service {
         return new Notification.Builder(this, CHANNEL)
                 .setSmallIcon(R.drawable.ic_monitor).setContentTitle(getString(R.string.notification_title))
                 .setContentText(summary.toString()).setContentIntent(open(null))
-                .setStyle(new Notification.DecoratedCustomViewStyle()).setCustomBigContentView(expanded)
+                .setStyle(new Notification.DecoratedCustomViewStyle())
+                .setCustomContentView(collapsed).setCustomBigContentView(expanded)
                 .setSubText(updated == 0 ? getString(R.string.waiting) : getString(R.string.updated, DateFormat.getTimeInstance(DateFormat.MEDIUM).format(updated)))
                 .setOngoing(true).setOnlyAlertOnce(true).setShowWhen(false)
                 .setVisibility(Notification.VISIBILITY_PRIVATE)
