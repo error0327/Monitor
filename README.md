@@ -1,4 +1,4 @@
-# Monitor 0.2
+# Monitor 0.3
 
 Personal Android sensor activity monitor, built and installed on a OnePlus CPH2747 running Android 17. Shows active GPS/location, camera and microphone clients in an ongoing notification and live dashboard. The collapsed notification has three separate lines labeled GPS:, Camera: and Mic:, each followed by its current app names or status. Expand the notification, then tap a row or GPS / Camera / Mic to open that category. Stop monitoring from the app. Reopen and start manually after restarting the phone.
 
@@ -11,7 +11,7 @@ Monitoring needs USB-granted diagnostic and usage-statistics access. Root and Sh
 Install the APK, then run these from a computer with Android platform-tools:
 
 ```powershell
-adb install -r Monitor-0.2.apk
+adb install -r Monitor-0.3.apk
 adb shell pm grant dev.sensor.monitor android.permission.DUMP
 adb shell pm grant dev.sensor.monitor android.permission.PACKAGE_USAGE_STATS
 adb shell cmd appops set dev.sensor.monitor GET_USAGE_STATS allow
