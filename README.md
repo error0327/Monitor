@@ -1,6 +1,8 @@
 # Monitor for Android
 
-<img src="app/src/main/res/drawable-nodpi/sensor_shield.png" width="112" alt="Monitor’s mint shield app icon">
+<p align="center">
+  <img src="app/src/main/res/drawable-nodpi/sensor_shield.png" width="144" alt="Monitor’s mint shield app icon">
+</p>
 
 Monitor shows which apps Android currently reports as using location, the camera, or the microphone. Check all three in one ongoing notification while you use another app, or tap a category to open its live dashboard.
 
