@@ -26,7 +26,7 @@ These captures show the idle state on a OnePlus. Open the expanded notification 
 
 Monitor is an experimental sideloaded app. It can be installed on Android 14 or later. Sensor detection was verified on a OnePlus CPH2747 running Android 17. Setup needs [Android platform-tools](https://developer.android.com/tools/releases/platform-tools) and a one-time USB debugging session. Root and Shizuku are unnecessary.
 
-1. Build the debug APK using the instructions below.
+1. Download `Monitor-0.3.apk` from [GitHub Releases](https://github.com/error0327/Monitor/releases/latest), or build a debug APK using the instructions below. Android requires a clean install when switching from an earlier debug-signed build to the GitHub release.
 2. Enable USB debugging, approve the computer on your phone, and use `adb devices` to find the device serial. Use the following commands to identify the numeric user ID of the personal profile from the reported user types.
 
    ```text
@@ -34,10 +34,10 @@ Monitor is an experimental sideloaded app. It can be installed on Android 14 or 
    adb -s SERIAL shell dumpsys user
    ```
 
-3. Replace `SERIAL` and `PERSONAL_USER_ID` with your verified values. Before updating an existing installation, check each managed profile with `adb -s SERIAL shell pm list packages --user PROFILE_ID dev.sensor.monitor`. If a managed profile has Monitor, use a different test device for the update, since Android shares app code across profiles.
+3. Replace `SERIAL` and `PERSONAL_USER_ID` with your verified values and `PATH_TO_APK` with the downloaded or built APK path. Before updating an existing installation, check each managed profile with `adb -s SERIAL shell pm list packages --user PROFILE_ID dev.sensor.monitor`. If a managed profile has Monitor, use a different test device for the update, since Android shares app code across profiles.
 
    ```text
-   adb -s SERIAL install --user PERSONAL_USER_ID -r app/build/outputs/apk/debug/app-debug.apk
+   adb -s SERIAL install --user PERSONAL_USER_ID -r PATH_TO_APK
    adb -s SERIAL shell pm grant --user PERSONAL_USER_ID dev.sensor.monitor android.permission.DUMP
    adb -s SERIAL shell pm grant --user PERSONAL_USER_ID dev.sensor.monitor android.permission.PACKAGE_USAGE_STATS
    adb -s SERIAL shell cmd appops set --user PERSONAL_USER_ID dev.sensor.monitor GET_USAGE_STATS allow
