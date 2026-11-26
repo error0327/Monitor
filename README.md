@@ -1,41 +1,70 @@
-# Monitor 0.3
+# Monitor for Android
 
-Personal Android sensor activity monitor, built and installed on a OnePlus CPH2747 running Android 17. Shows active GPS/location, camera and microphone clients in an ongoing notification and live dashboard. The collapsed notification has three separate lines labeled GPS:, Camera: and Mic:, each followed by its current app names or status. Expand the notification, then tap a row or GPS / Camera / Mic to open that category. Stop monitoring from the app. Reopen and start manually after restarting the phone.
+<img src="app/src/main/res/drawable-nodpi/sensor_shield.png" width="112" alt="Monitor’s mint shield app icon">
 
-## Privacy and access
+Monitor shows which apps Android currently reports as using location, the camera, or the microphone. Check all three in one ongoing notification while you use another app, or tap a category to open its live dashboard.
 
-Monitor reads operating-system activity metadata only. It has no internet, camera, microphone or location capture permission. No raw diagnostics or usage history are saved. Recently observed apps remain in memory for one minute after they stop. Package names are shown when an app label cannot be resolved; secondary profile identities are marked separately.
+## Use case
 
-Monitoring needs USB-granted diagnostic and usage-statistics access. Root and Shizuku are not required. On the tested OnePlus, the user first enabled the developer setting **Disable permission monitoring**, also called **Disable system optimization** on some builds, because OxygenOS initially blocked grants.
+You’ve switched away from a navigation app and want to see whether it’s still using location. Start Monitor, run your navigation app, then switch to the home screen and pull down the notification shade. Check **GPS** for the app’s name. After you end navigation, give Monitor a few seconds to refresh. If it observed the location session and Android reports that it ended, the app moves from active to **Recently observed** for about a minute.
 
-Install the APK, then run these from a computer with Android platform-tools:
+The same workflow works for checking camera or microphone activity after leaving a camera app, voice recorder, or call.
 
-```powershell
-adb install -r Monitor-0.3.apk
-adb shell pm grant dev.sensor.monitor android.permission.DUMP
-adb shell pm grant dev.sensor.monitor android.permission.PACKAGE_USAGE_STATS
-adb shell cmd appops set dev.sensor.monitor GET_USAGE_STATS allow
-```
+## Screenshots
 
-Open Monitor, allow notifications, and tap **Start monitoring**. USB can then be disconnected. Diagnostic grants are expected to persist, but persistence across reboot was not tested. Uninstalling removes them. The one-time developer option change is phone-wide; Monitor itself never changes it.
+**Ongoing notification**
 
-## Limits
+<img src="docs/images/notification.png" width="600" alt="Collapsed Monitor notification with GPS, Camera and Mic rows and the last check time">
 
-- Sampled checks run about every 2–3 seconds while awake. Short activity can be missed. This is not a complete audit log.
-- Android may delay execution in deep sleep or stop the service under system/OEM restrictions. No wake lock or battery exemption is requested. Check the displayed update time.
-- Location includes fine/coarse/fused access and high-power location monitoring. Passive location registrations alone are excluded. Location access does not necessarily mean satellite GPS is running.
-- A running operation is the platform's attribution of access. Microphone muting, capture silencing, phone calls, proxy chains and OEM components may have additional behavior not fully represented here.
-- Profile labels are best effort. Concurrent identities and attributions are covered by unit tests; multiple different app packages using the same sensor simultaneously were not physically tested.
-- Notifications remain under user and Android control; the app cannot guarantee that its notification is impossible to dismiss.
-- Battery impact, long-term survival, deep sleep, reboot persistence and other phone models remain untested.
-- Personal debug build for sideloading. No Play Store distribution is configured.
+**Live dashboard**
+
+<img src="docs/images/dashboard.png" width="320" alt="Monitor dashboard with background monitoring status, a Stop monitoring button and sensor activity cards">
+
+These captures show the idle state on a OnePlus. Open the expanded notification and tap **GPS**, **Camera**, or **Mic** to jump to that category.
+
+## Setup
+
+Monitor is an experimental sideloaded app. It can be installed on Android 14 or later. Sensor detection was verified on a OnePlus CPH2747 running Android 17. Setup needs [Android platform-tools](https://developer.android.com/tools/releases/platform-tools) and a one-time USB debugging session. Root and Shizuku are unnecessary.
+
+1. Build the debug APK using the instructions below.
+2. Enable USB debugging, approve the computer on your phone, and use `adb devices` to find the device serial. Use the following commands to identify the numeric user ID of the personal profile from the reported user types.
+
+   ```text
+   adb -s SERIAL shell pm list users
+   adb -s SERIAL shell dumpsys user
+   ```
+
+3. Replace `SERIAL` and `PERSONAL_USER_ID` with your verified values. Before updating an existing installation, check each managed profile with `adb -s SERIAL shell pm list packages --user PROFILE_ID dev.sensor.monitor`. If a managed profile has Monitor, use a different test device for the update, since Android shares app code across profiles.
+
+   ```text
+   adb -s SERIAL install --user PERSONAL_USER_ID -r app/build/outputs/apk/debug/app-debug.apk
+   adb -s SERIAL shell pm grant --user PERSONAL_USER_ID dev.sensor.monitor android.permission.DUMP
+   adb -s SERIAL shell pm grant --user PERSONAL_USER_ID dev.sensor.monitor android.permission.PACKAGE_USAGE_STATS
+   adb -s SERIAL shell cmd appops set --user PERSONAL_USER_ID dev.sensor.monitor GET_USAGE_STATS allow
+   ```
+
+4. Verify the package with `adb -s SERIAL shell pm list packages --user PERSONAL_USER_ID dev.sensor.monitor`. In the personal profile, open Monitor, allow notifications, and tap **Start monitoring**. Check that the dashboard’s update time advances. You can now disconnect USB.
+
+OxygenOS initially blocked the diagnostic grants on the tested phone. It allowed them after enabling the phone-wide developer option **Disable permission monitoring**. Menu labels can vary by build. Monitor itself leaves that setting under your control.
+
+## Privacy and limits
+
+- Monitor reads Android activity metadata locally. It has no network, camera, microphone, or location capture permission and keeps no saved usage history. The recent list is kept in memory.
+- Checks run about every 2–3 seconds while awake. Short activity can finish between samples. The update time shows how fresh the data is, and a failed check appears as unavailable.
+- The GPS row includes Android location activity such as fused and coarse location. It excludes passive-only registrations.
+- App names reflect Android’s attribution. Call audio, muted capture, proxy chains and profile labels can vary. Physical testing covered each category with a test app. Battery impact, deep sleep, reboot persistence and other devices remain unverified.
+- Use **Stop monitoring** in the app to end the session. After a phone restart, open Monitor and start it manually.
 
 ## Build and verify
 
-Requires JDK 17 or later, Android SDK platform 37.0 and build tools. The checked-in Gradle wrapper uses Gradle 9.4.1 with Android Gradle Plugin 9.2.1. `gradle.properties` points to the local Android Studio JDK; adjust that path on another computer. Configure `sdk.dir` in ignored `local.properties`.
+Install JDK 17 or later and Android SDK platform 37.0 with build tools. Point `sdk.dir` in your local `local.properties` to the SDK, or configure the Android SDK environment. In `gradle.properties`, adjust the `org.gradle.java.home` entry for your JDK or remove the entry and set `JAVA_HOME`.
 
 ```powershell
 .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
 ```
 
-The main APK is at `app/build/outputs/apk/debug/app-debug.apk`. Device validation and the temporary test harness are described in [docs/DEVICE-VALIDATION.md](docs/DEVICE-VALIDATION.md). The fixture is a separate test-only module; its capture permissions are not present in Monitor.
+On macOS or Linux, run the same tasks with `sh ./gradlew`. The APK lands at `app/build/outputs/apk/debug/app-debug.apk`. The [device validation notes](docs/DEVICE-VALIDATION.md) describe the OnePlus checks and separate test fixture.
+
+## Read more
+
+[Monitor on Hi-Tech Arena](https://hit-arena.blogspot.com/2026/11/monitor-for-android-shows-which-apps.html)
